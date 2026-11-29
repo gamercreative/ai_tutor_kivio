@@ -3,6 +3,7 @@ slide_output/
 voice_output/
 voice_test/
 video_output/
+video_testTEMP*.mp4
 
 # Python cache
 __pycache__/
