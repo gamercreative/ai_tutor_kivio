@@ -1,16 +1,11 @@
-# Kivio — topic → narrated lesson video
+# Kivio — topic to narrated lesson video
 
-Type a topic ("derivative of MSE"), get a 13-slide narrated MP4. Fully local, no paid APIs.
+Type a topic such as "derivative of MSE" and generate a narrated lesson video. Kivio is a fully local proof of concept with no paid APIs.
 
-**How it works:** a 4-bit Mistral-7B is constrained to a strict JSON schema of
-rendering calls (`text`, `render_latex`, `plot_graph`). A dispatcher routes each
-block to a hand-written Pillow slide engine (word-wrap, vertical flow layout,
-LaTeX and plots rasterized via matplotlib and auto-scaled to fit). Coqui TTS
-narrates each slide; MoviePy derives every slide's duration from its own audio,
-so narration and visuals stay in sync.
+A locally run, 4-bit Mistral-7B model is constrained to a strict JSON schema of rendering calls (`text`, `render_latex`, and `plot_graph`). A dispatcher sends each block to a hand-written Pillow slide engine; Coqui TTS narrates each slide, and MoviePy derives the slide duration from its audio so narration and visuals stay in sync.
 
-The LLM decides *what* to show. Deterministic code decides *how*.
+**The LLM decides what to show. Deterministic code decides how.**
 
-▶ [Demo: MSE derivative lesson](examples/demo_mse_derivative.mp4)
+## Status
 
-Status: working MVP, single developer, ~1 month. RAG grounding stubbed.
+Working MVP, built by one developer over approximately one month. RAG grounding is still a stub. A demo video is not currently included in this repository.
